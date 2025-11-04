@@ -116,6 +116,36 @@ base_url = "https://api.openai.com/v1"
 api_key = "sk-..."  # Replace with your actual API key
 ```
 
+### Supported LLM Providers
+
+OpenManus supports multiple LLM providers through OpenAI-compatible APIs:
+
+| Provider | Configuration File | Description |
+|----------|-------------------|-------------|
+| **OpenAI** | `config.example.toml` | Official OpenAI API (GPT-4, GPT-4o, etc.) |
+| **Anthropic Claude** | `config.example.toml` | Claude models via OpenAI-compatible endpoint |
+| **Azure OpenAI** | `config.example-model-azure.toml` | Microsoft Azure OpenAI Service |
+| **AWS Bedrock** | (built-in adapter) | Amazon Bedrock with custom adapter |
+| **Ollama** | `config.example-model-ollama.toml` | Local model hosting |
+| **Google Gemini** | `config.example-model-google.toml` | Google's Gemini models |
+| **JiekouAI** | `config.example-model-jiekouai.toml` | JiekouAI platform with multiple model support |
+| **PPIO** | `config.example-model-ppio.toml` | PPIO cloud provider |
+
+To use a specific provider:
+1. Copy the corresponding example config file: `cp config/config.example-model-<provider>.toml config/config.toml`
+2. Edit `config/config.toml` to add your API key and customize settings
+3. Run OpenManus as usual
+
+For JiekouAI specifically:
+```toml
+[llm]
+model = "deepseek/deepseek-v3.1"
+base_url = "https://api.jiekou.ai/openai"
+api_key = "YOUR_JIEKOUAI_API_KEY"
+max_tokens = 8192
+temperature = 0.0
+```
+
 ## Quick Start
 
 One line for run OpenManus:

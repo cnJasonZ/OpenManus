@@ -117,6 +117,36 @@ base_url = "https://api.openai.com/v1"
 api_key = "sk-..."  # 替换为真实 API 密钥
 ```
 
+### 支持的 LLM 提供商
+
+OpenManus 通过 OpenAI 兼容 API 支持多种 LLM 提供商：
+
+| 提供商 | 配置文件 | 说明 |
+|--------|---------|------|
+| **OpenAI** | `config.example.toml` | OpenAI 官方 API（GPT-4、GPT-4o 等） |
+| **Anthropic Claude** | `config.example.toml` | Claude 模型（通过 OpenAI 兼容端点） |
+| **Azure OpenAI** | `config.example-model-azure.toml` | 微软 Azure OpenAI 服务 |
+| **AWS Bedrock** | （内置适配器） | Amazon Bedrock（自定义适配器） |
+| **Ollama** | `config.example-model-ollama.toml` | 本地模型托管 |
+| **Google Gemini** | `config.example-model-google.toml` | Google 的 Gemini 模型 |
+| **JiekouAI（接口AI）** | `config.example-model-jiekouai.toml` | 接口AI 平台，支持多种模型 |
+| **PPIO** | `config.example-model-ppio.toml` | PPIO 云服务提供商 |
+
+使用特定提供商：
+1. 复制对应的示例配置文件：`cp config/config.example-model-<provider>.toml config/config.toml`
+2. 编辑 `config/config.toml` 添加 API 密钥并自定义设置
+3. 正常运行 OpenManus
+
+JiekouAI 配置示例：
+```toml
+[llm]
+model = "deepseek/deepseek-v3.1"
+base_url = "https://api.jiekou.ai/openai"
+api_key = "YOUR_JIEKOUAI_API_KEY"
+max_tokens = 8192
+temperature = 0.0
+```
+
 ## 快速启动
 
 一行命令运行 OpenManus：
